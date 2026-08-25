@@ -1,28 +1,28 @@
 package com.example;
 
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 import com.example.beans.MyFirstBean;
+import com.example.config.AppConfig;
 import com.example.service.IRoutineService;
 import com.example.service.IUserService;
 
 public class Main {
     public static void main(String[] args) {
-        ApplicationContext context = new ClassPathXmlApplicationContext("applicationContext.xml");
+        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
 
         MyFirstBean myFirstBean = (MyFirstBean) context.getBean("myFirstBean");
         System.out.println(myFirstBean.getMensaje());
 
-        IUserService userService = (IUserService) context.getBean("userService");
+        IUserService userService = (IUserService) context.getBean("userServiceImpl");
         System.out.println("Users: " + userService.findAll());
 
-        IUserService userService2 = (IUserService) context.getBean("userService");
+        IUserService userService2 = (IUserService) context.getBean("userServiceImpl");
         System.out.println("Are userService and userService2 the same instance? " + (userService == userService2));
 
-        IRoutineService routineService = (IRoutineService) context.getBean("routineService");
+        IRoutineService routineService = (IRoutineService) context.getBean("routineServiceImpl");
         System.out.println("Routines: " + routineService.findAll());
 
-        ((ClassPathXmlApplicationContext) context).close();
+        context.close();
     }
 }

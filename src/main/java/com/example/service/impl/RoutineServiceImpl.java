@@ -2,10 +2,14 @@ package com.example.service.impl;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import com.example.model.Routine;
 import com.example.repository.IRoutineRepository;
 import com.example.service.IRoutineService;
 
+@Service
 public class RoutineServiceImpl implements IRoutineService {
 
     private IRoutineRepository routineRepository;
@@ -14,6 +18,7 @@ public class RoutineServiceImpl implements IRoutineService {
     public RoutineServiceImpl() {
     }
 
+    @Autowired
     // Constructor con argumento - para inyección por constructor
     public RoutineServiceImpl(IRoutineRepository routineRepository) {
         this.routineRepository = routineRepository;
