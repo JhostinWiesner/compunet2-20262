@@ -1,8 +1,8 @@
 -- =============================================
 -- ROLES (2 registros)
 -- =============================================
-INSERT INTO roles (id, name) VALUES (1, 'ADMIN');
-INSERT INTO roles (id, name) VALUES (2, 'USER');
+INSERT INTO roles (name) VALUES ('ADMIN');
+INSERT INTO roles (name) VALUES ('USER');
 
 -- =============================================
 -- PERMISOS (5 registros)
@@ -26,14 +26,50 @@ INSERT INTO role_permissions (id, role_id, permission_id) VALUES (6, 2, 5);
 -- =============================================
 -- USUARIOS (3 registros)
 -- =============================================
-INSERT INTO users (id, role_id, name, email, password, created_at, updated_at) 
-VALUES (1, 1, 'Carlos Gomez', 'carlos.gomez@example.com', 'admin123', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (1, 'Carlos Gomez', 'carlos.gomez@example.com', 'admin123', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
-INSERT INTO users (id, role_id, name, email, password, created_at, updated_at) 
-VALUES (2, 2, 'Laura Perez', 'laura.perez@example.com', 'user123', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (2, 'Laura Perez', 'laura.perez@example.com', 'user123', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
-INSERT INTO users (id, role_id, name, email, password, created_at, updated_at) 
-VALUES (3, 2, 'Mateo Rios', 'mateo.rios@example.com', 'user456', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (2, 'Mateo Rios', 'mateo.rios@example.com', 'user456', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (1, 'Carlos Gomez', 'carlos.gomez1@example.com', 'admin123', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (2, 'Laura Perez', 'laura.perez1@example.com', 'user123', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (2, 'Mateo Rios', 'mateo.rios1@example.com', 'user456', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (1, 'Carlos Gomez', 'carlos.gomez2@example.com', 'admin123', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (2, 'Laura Perez', 'laura.perez2@example.com', 'user123', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (2, 'Mateo Rios', 'mateo.rios2@example.com', 'user456', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (1, 'Carlos Gomez', 'carlos.gomez3@example.com', 'admin123', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (2, 'Laura Perez', 'laura.perez3@example.com', 'user123', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (2, 'Mateo Rios', 'mateo.rios3@example.com', 'user456', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (1, 'Carlos Gomez', 'carlos.gomez4@example.com', 'admin123', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (2, 'Laura Perez', 'laura.perez4@example.com', 'user123', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (role_id, name, email, password, created_at, updated_at) 
+VALUES (2, 'Mateo Rios', 'mateo.rios5@example.com', 'user456', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- =============================================
 -- EJERCICIOS (3 registros)

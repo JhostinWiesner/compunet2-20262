@@ -8,7 +8,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 public interface IRoleRepository extends JpaRepository<Role, Integer> {
-
     // Query method con JOIN implícito (Role -> User)
     List<Role> findByUsers_Name(String name);
 

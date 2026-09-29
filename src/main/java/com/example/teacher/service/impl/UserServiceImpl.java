@@ -7,6 +7,12 @@ import com.example.teacher.service.IRoleService;
 import com.example.teacher.service.IUserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Sort.Direction;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -31,14 +37,21 @@ public class UserServiceImpl implements IUserService {
     }
 
     @Override
-    public List<User> findAll() {
+    public Page<User> findAll(int page, int size, String orderBy, String direction) {
         log.info("Fetching all users");
-        return userRepository.findAll();
+        Sort sort = Sort.by(Direction.fromString(direction), orderBy);
+        Pageable pageable = PageRequest.of(page, size, sort);
+        return userRepository.findAll(pageable);
     }
 
     @Override
     public Optional<User> findById(Integer id) {
         log.info("Finding user by id: {}", id);
         return userRepository.findById(id);
+    }
+
+    @Override 
+    public List<User> findAll() {
+        return userRepository.findAll();
     }
 }
